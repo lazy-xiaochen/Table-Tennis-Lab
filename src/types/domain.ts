@@ -204,5 +204,6 @@ export type PageRoute =
   | 'training'
   | 'analysis'
   | 'report'
+  | 'telemetry'
   | 'profile'
   | 'settings';

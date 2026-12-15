@@ -11,6 +11,7 @@ import {
   Settings,
   Sun,
   User,
+  Video,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -23,6 +24,7 @@ const NAV_ITEMS: { route: PageRoute; label: string; shortLabel: string; icon: Re
   { route: 'training', label: '专项训练', shortLabel: '训练', icon: Dumbbell },
   { route: 'analysis', label: '技术分析', shortLabel: '分析', icon: BarChart3 },
   { route: 'report', label: '分析报告', shortLabel: '报告', icon: FileText },
+  { route: 'telemetry', label: '视频遥测', shortLabel: '遥测', icon: Video },
   { route: 'profile', label: '个人档案', shortLabel: '档案', icon: User },
   { route: 'settings', label: '数据与设置', shortLabel: '设置', icon: Settings },
 ];
@@ -136,6 +138,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </span>
         </div>
         <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => navigate('telemetry')}
+            aria-label="视频遥测"
+            className={`p-2 rounded-md ${
+              route === 'telemetry'
+                ? 'bg-[#0F2A4A] text-white dark:bg-sky-500/20 dark:text-sky-300'
+                : 'text-slate-600 dark:text-slate-300'
+            }`}
+          >
+            <Video className="w-4 h-4" />
+          </button>
           <button
             type="button"
             onClick={() => navigate('profile')}

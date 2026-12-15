@@ -5,6 +5,7 @@ import { MatchesPage } from './pages/MatchesPage';
 import { TrainingPage } from './pages/TrainingPage';
 import { AnalysisPage } from './pages/AnalysisPage';
 import { ReportPage } from './pages/ReportPage';
+import { TelemetryPage } from './pages/TelemetryPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { SettingsPage } from './pages/SettingsPage';
 
@@ -26,6 +27,7 @@ function AppRouter() {
       {route === 'training' && <TrainingPage />}
       {route === 'analysis' && <AnalysisPage />}
       {route === 'report' && <ReportPage />}
+      {route === 'telemetry' && <TelemetryPage />}
       {route === 'profile' && <ProfilePage />}
       {route === 'settings' && <SettingsPage />}
     </Layout>

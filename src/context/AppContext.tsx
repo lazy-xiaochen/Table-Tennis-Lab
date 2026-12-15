@@ -67,6 +67,7 @@ const VALID_ROUTES = new Set<PageRoute>([
   'training',
   'analysis',
   'report',
+  'telemetry',
   'profile',
   'settings',
 ]);

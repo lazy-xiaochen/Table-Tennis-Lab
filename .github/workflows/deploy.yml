@@ -1,7 +1,10 @@
-name: Deploy PingPong Lab to GitHub Pages
+name: Test & Deploy PingPong Lab
 
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
   workflow_dispatch:
@@ -16,7 +19,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  test-python-analyzer:
+    name: Python CV/ML Analyzer Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install headless CV dependencies
+        run: pip install numpy scipy opencv-python-headless
+
+      - name: Run Python unit & end-to-end synthetic video tests
+        run: PYTHONPATH=analyzer python -B -m unittest discover -s analyzer/tests -v
+
+  build-frontend:
+    name: Frontend Tests & Static Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,23 +53,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run unit tests
-        run: npm test
+      - name: Run TypeScript & Vitest unit tests
+        run: |
+          npm run typecheck
+          npm test
 
       - name: Build static bundle
         run: npm run build
 
       - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [test-python-analyzer, build-frontend]
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

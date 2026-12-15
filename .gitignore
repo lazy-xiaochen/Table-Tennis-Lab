@@ -1,6 +1,49 @@
+# Dependencies & Build Artifacts
 node_modules
 dist
-.DS_Store
-*.local
-.vitest
 coverage
+.vitest
+
+# Python Environments & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+analyzer/build/
+analyzer/dist/
+
+# Local Media, Videos & ML Model Weights (Never commit user recordings or heavy weights)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.pt
+*.pth
+*.onnx
+*.task
+*.tflite
+analyzer/output/
+
+# Secrets, Environment Variables & Local Overrides
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+secrets.*
+
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
